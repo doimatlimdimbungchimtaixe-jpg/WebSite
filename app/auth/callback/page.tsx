@@ -1,0 +1,5 @@
+﻿"use client";
+import {useEffect,useState} from "react";
+import {useRouter} from "next/navigation";
+import {getSupabase} from "@/lib/supabase";
+export default function AuthCallback(){const router=useRouter();const [message,setMessage]=useState("Confirming your emailâ€¦");useEffect(()=>{let active=true;const finish=async()=>{const supabase=getSupabase();if(!supabase){router.replace("/auth?message=Supabase%20is%20not%20configured");return;}const code=new URLSearchParams(window.location.search).get("code");if(!code){setMessage("No confirmation code was found. Please return to sign in.");return;}const {error}=await supabase.auth.exchangeCodeForSession(code);if(!active)return;if(error){setMessage("This confirmation link is invalid or has expired. Please sign in or request a new confirmation email.");return;}router.replace("/profile");};void finish();return()=>{active=false};},[router]);return <main className="auth-page"><section className="auth-card"><div className="eyebrow">ACCOUNT VERIFICATION</div><h1>Almost there.</h1><p>{message}</p></section></main>}

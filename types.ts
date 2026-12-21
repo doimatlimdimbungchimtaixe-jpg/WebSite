@@ -1,0 +1,1 @@
+﻿export type ScriptRecord={id:string;title:string;description:string;sourceCode:string;game:string;category:string;thumbnail:string;author:string;authorId?:string;views:number;copies:number;version:string;tags:string[];createdAt:string;updatedAt:string;visibility:"public"|"private";featured?:boolean};
